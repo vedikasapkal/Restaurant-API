@@ -1,0 +1,229 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	width: 100%;
+	min-width: 0;
+}
+
+body {
+	overflow-x: hidden;
+}
+
+.container {
+	width: min(1200px, calc(100% - 32px));
+}
+
+@media (max-width: 900px) {
+	.food-app-shell,
+	.auth-page-shell {
+		padding-top: 24px;
+		padding-bottom: 48px;
+	}
+
+	.restaurant-page {
+		width: min(100%, calc(100% - 32px));
+		padding: 0;
+	}
+
+	.hero-food-grid,
+	.menu-layout,
+	.cart-layout,
+	.checkout-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.menu-side {
+		padding: 18px;
+	}
+
+	.menu-grid,
+	.restaurant-grid,
+	.deal-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.category-row {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.auth-layout {
+		width: min(100%, calc(100% - 32px));
+	}
+
+	.dash-stats-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.rd-body {
+		padding: 22px 20px 26px;
+	}
+}
+
+@media (max-width: 600px) {
+	.container,
+	.restaurant-page {
+		width: calc(100% - 24px);
+	}
+
+	.navbar-container {
+		width: calc(100% - 24px);
+	}
+
+	.navbar-brand {
+		min-width: 0;
+	}
+
+	.brand-copy strong {
+		font-size: 1.45rem;
+	}
+
+	.brand-copy small {
+		max-width: 150px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.navbar-tools {
+		gap: 6px;
+	}
+
+	.navbar-tools > .tool-button:first-child {
+		display: none;
+	}
+
+	.hero-showcase,
+	.delivery-card {
+		border-radius: 22px;
+		padding: 18px;
+	}
+
+	.hero-copy h1 {
+		font-size: clamp(36px, 11vw, 52px);
+	}
+
+	.hero-copy p {
+		font-size: 15px;
+	}
+
+	.hero-badges,
+	.section-head {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.category-row,
+	.menu-grid,
+	.restaurant-grid,
+	.deal-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.category-chip {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 12px;
+		text-align: left;
+	}
+
+	.category-chip .food-badge {
+		flex: 0 0 52px;
+		margin: 0;
+	}
+
+	.food-card,
+	.restaurant-card,
+	.deal-card {
+		border-radius: 20px;
+	}
+
+	.food-card-footer,
+	.cart-item-top,
+	.cart-item-bottom {
+		align-items: flex-start;
+		flex-wrap: wrap;
+	}
+
+	.cart-list,
+	.form-panel,
+	.summary-box {
+		padding: 16px;
+	}
+
+	.cart-item {
+		gap: 10px;
+	}
+
+	.auth-layout {
+		width: calc(100% - 24px);
+		border-radius: 22px;
+	}
+
+	.auth-visual-panel {
+		padding: 26px 18px;
+	}
+
+	.food-illustration {
+		width: 160px;
+		height: 160px;
+		font-size: 78px;
+	}
+
+	.auth-form-panel {
+		padding: 18px 12px 24px;
+	}
+
+	.auth-card {
+		padding: 22px 16px;
+		border-radius: 20px;
+	}
+
+	.rd-cover {
+		height: 150px;
+		font-size: 76px;
+	}
+
+	.rd-top h2 {
+		font-size: 26px;
+	}
+
+	.rd-tabs {
+		gap: 16px;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+
+	.rd-menu-item {
+		align-items: flex-start;
+		flex-wrap: wrap;
+	}
+
+	.rd-menu-item-body {
+		min-width: calc(100% - 76px);
+	}
+
+	.add-btn {
+		margin-left: 76px;
+	}
+
+	.dash-stats-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.dash-order-row {
+		align-items: flex-start;
+		flex-wrap: wrap;
+	}
+
+	.footer-links {
+		justify-content: center;
+		gap: 12px;
+	}
+}
