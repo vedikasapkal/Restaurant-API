@@ -1,16 +1,23 @@
 const mongoose = require("mongoose");
 
-const connectDB = async () => {
-  try {
-    const connection = await mongoose.connect(process.env.MONGO_URI);
+let connectionPromise;
 
-    console.log(
-      `MongoDB Connected: ${connection.connection.host}`
-    );
-  } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    process.exit(1);
+const connectDB = () => {
+  // Reuse the same connection across requests
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(process.env.MONGO_URI)
+      .then((connection) => {
+        console.log(`MongoDB Connected: ${connection.connection.host}`);
+        return connection;
+      })
+      .catch((error) => {
+        connectionPromise = null; // try again on the next request
+        console.error("MongoDB connection failed:", error.message);
+        throw error;
+      });
   }
+  return connectionPromise;
 };
 
 module.exports = connectDB;
