@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+﻿import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Heart,
   Leaf,
@@ -23,7 +23,8 @@ import { useCart } from "../../context/CartContext.jsx";
 import "../../styles/home.css";
 
 /* Change this in one place (or read it from your env file) */
-const API_BASE = "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000" : "");
 
 /* Trust strip shown under the offers (Fast Delivery / Safe & Secure ...) */
 const trustFeatures = [
